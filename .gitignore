@@ -1,0 +1,13 @@
+# build output
+release/
+
+# node / typescript
+src/ui/node_modules/
+
+# python
+__pycache__/
+*.pyc
+
+# scratch
+*.bak
+hdn*readme*gemini.html
