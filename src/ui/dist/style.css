@@ -1,0 +1,193 @@
+:root {
+  --bg: #0b0c0e;
+  --fg: #e9ecef;
+  --dim: #8b9299;
+  --live: #4ade80;
+  --warn: #fbbf24;
+  --down: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+#frame {
+  position: relative;
+  line-height: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px #1b1f24;
+}
+
+#video {
+  display: block;
+  background: #000;
+}
+
+/* ---- overlay buttons, top left, like the python client ---- */
+
+#hud {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: flex;
+  gap: 3px;
+}
+
+.btn {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  background: rgb(0 0 0 / 45%);
+  color: #fff;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms, color 120ms;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn:hover {
+  background: rgb(0 0 0 / 70%);
+  border-color: rgb(255 255 255 / 70%);
+}
+
+.btn.active {
+  border-color: var(--live);
+  color: var(--live);
+  background: rgb(0 0 0 / 60%);
+}
+
+.btn.rec {
+  color: #ef4444;
+}
+
+.btn.rec.active {
+  border-color: #ef4444;
+  color: #ef4444;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---- status ---- */
+
+#pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgb(0 0 0 / 55%);
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+#pill[data-tone="live"] {
+  color: var(--live);
+}
+
+#pill[data-tone="warn"] {
+  color: var(--warn);
+}
+
+#pill[data-tone="down"] {
+  color: var(--down);
+}
+
+#rec-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgb(0 0 0 / 55%);
+  color: #ef4444;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+#rec-badge.on {
+  opacity: 1;
+}
+
+#toast {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid #fff;
+  background: #000;
+  color: #fff;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+#info {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 72%);
+  color: var(--dim);
+  font: 10px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: none;
+  max-width: 70%;
+  overflow: hidden;
+}
+
+#info.on {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

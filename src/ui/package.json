@@ -1,0 +1,14 @@
+{
+  "name": "hnd-cam-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser ui for the hnd ear camera agent",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

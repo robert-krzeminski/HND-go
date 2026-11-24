@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HND ear camera</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="frame">
+        <canvas id="video" width="432" height="432"></canvas>
+
+        <div id="hud">
+          <button class="btn" data-action="fullscreen" title="fullscreen (f)" aria-label="fullscreen">
+            <svg viewBox="0 0 18 18"><path d="M3 7V3h4M11 3h4v4M15 11v4h-4M7 15H3v-4" /></svg>
+          </button>
+          <button class="btn" data-action="flip-h" title="flip top-bottom (h)" aria-label="flip top-bottom">
+            <svg viewBox="0 0 18 18"><path d="M1 9h16" /><path d="M9 2.5 5.2 7h7.6z" /><path d="M9 15.5 5.2 11h7.6z" /></svg>
+          </button>
+          <button class="btn" data-action="flip-v" title="mirror left-right (v)" aria-label="mirror left-right">
+            <svg viewBox="0 0 18 18"><path d="M9 1v16" /><path d="M2.5 9 7 5.2v7.6z" /><path d="M15.5 9 11 5.2v7.6z" /></svg>
+          </button>
+          <button class="btn active" data-action="rotate" title="auto-rotate from accelerometer (a)" aria-label="auto-rotate">
+            <svg viewBox="0 0 18 18"><path d="M15.4 9a6.4 6.4 0 1 1-1.9-4.5" /><path d="M15.6 2.6v4.4h-4.4" /></svg>
+          </button>
+          <button class="btn" data-action="smooth" title="smooth rotation (m)" aria-label="smooth rotation">
+            <svg viewBox="0 0 18 18"><path d="M1 7c1.4-3 2.8-3 4.2 0s2.8 3 4.2 0 2.8-3 4.2 0" /><path d="M1 12.5c1.4-3 2.8-3 4.2 0s2.8 3 4.2 0 2.8-3 4.2 0" /></svg>
+          </button>
+          <button class="btn" data-action="snapshot" title="snapshot (s)" aria-label="snapshot">
+            <svg viewBox="0 0 18 18"><path d="M4 5h10v9H4z" /><path d="M7 5V3.5h4V5" /></svg>
+          </button>
+          <button class="btn rec" data-action="record" title="record (r)" aria-label="record">
+            <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="4.4" fill="currentColor" stroke="none" /></svg>
+          </button>
+        </div>
+
+        <div id="pill" data-tone="down">agent offline</div>
+        <div id="rec-badge">&#9679; 00:00</div>
+        <pre id="info"></pre>
+        <div id="toast"></div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
